@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Apartment 13 · Plot Twigs</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="One apartment is free. Crack the codes and make up the neighbor who moves in.">
+<meta name="description" content="The last tenant lasted one night. Crack 3 codes and make up the next one. The best neighbor gets drawn and moves in.">
 <style>
 @font-face{font-family:Anton;src:url(Anton-Regular.ttf);font-display:swap}
 @font-face{font-family:Comic;src:url(ComicRelief-Regular.ttf);font-display:swap}
@@ -15,6 +15,7 @@ h1{font-size:clamp(32px,10.5vw,68px)}h2{font-size:28px}p{margin:0 0 12px}
 button,input,textarea{font:inherit}button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
 .top{display:flex;gap:18px;align-items:center;margin-bottom:20px}.top img{width:38%;max-width:190px;border-radius:12px;border:4px solid var(--cream)}.top p{margin:10px 0 0}
+#prize{border:3px solid var(--lamp);border-radius:14px;padding:16px 18px;margin-bottom:22px}#prize h2{color:var(--lamp);margin-bottom:8px}#prize p:last-child{margin:0}
 .go{min-height:50px;padding:0 22px;border:0;border-radius:10px;background:var(--lamp);color:var(--ink);font-weight:700}
 .plain{min-height:44px;padding:0 14px;border:2px solid currentColor;border-radius:10px;background:none;color:inherit;font-weight:700}
 .code{display:flex;gap:10px;margin-top:10px}#form .code input{flex:1;min-width:0;width:auto;height:50px;margin:0;font-size:20px}
@@ -31,7 +32,8 @@ label{display:block;font-weight:700;margin-top:18px}small{display:block;font-siz
 #tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}details{margin-top:24px}summary{cursor:pointer;min-height:44px;font-weight:700}li{margin-bottom:8px}
 footer{margin-top:26px;font-size:16px}footer a{color:var(--lamp)}
 </style></head><body><main>
-<header class="top"><img src="landlord.jpg" alt="The landlord, holding his keys and a clipboard"><div><h1>Apartment 13</h1><p>One apartment is free. Crack the landlord’s codes and make up the neighbor who moves in.</p></div></header>
+<header class="top"><img src="landlord.jpg" alt="The landlord, holding his keys and a clipboard"><div><h1>Apartment 13</h1><p>The last tenant lasted one night. The landlord needs somebody strange enough to stay.</p></div></header>
+<section id="prize"><h2>The best one moves in</h2><p>Crack 3 codes and make up a neighbor. We draw the best one, and they move into our cartoon building.</p><p><strong>The winner gets</strong> the finished picture, and a part for their character in a later hunt.</p></section>
 <section id="form"><h2>New neighbor application</h2>
 <p class="made-up"><strong>Make somebody up!</strong> This is a cartoon character, not you. Please leave out real names, addresses and anything true about you or people you know.</p>
 <p class="say" id="said" aria-live="polite">Watch a video, find its code, and open that part.</p>
