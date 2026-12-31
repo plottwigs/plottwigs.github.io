@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plot Twigs: mysteries to solve, codes to crack</title>
-<meta name="description" content="Short mystery videos with clues to find and codes to crack. First case opening soon.">
+<meta name="description" content="Short mystery videos with clues to find and codes to crack. The Apartment 13 hunt, and a game room with puzzles.">
 <meta property="og:title" content="Plot Twigs">
 <meta property="og:description" content="Mysteries to solve. Codes to crack.">
 <meta property="og:image" content="https://plottwigs.github.io/banner.jpg">
@@ -12,9 +12,13 @@
 body{margin:0;background:#070d13;color:#f3e6c8;font:18px/1.6 Georgia,'Times New Roman',serif}
 main{max-width:640px;margin:0 auto;padding:8px 20px 48px}
 img{display:block;width:100%;height:auto;max-width:1100px;margin:0 auto}
-h1{font-size:clamp(32px,8vw,48px);line-height:1.15;margin:24px 0 16px;text-wrap:balance}
+h1{font-size:clamp(30px,8vw,48px);line-height:1.15;margin:20px 0 8px;text-wrap:balance}
 a{color:#e9b85c}a:focus-visible{outline:3px solid #f3e6c8;outline-offset:3px}
-.soon{border-left:3px solid #b3261e;padding-left:16px;margin:28px 0}
+h2{font-size:30px;line-height:1.2;margin:0 0 8px}h2.part{font-size:22px;margin:36px 0 12px}
+.case{display:grid;grid-template-columns:36% 1fr;gap:0 16px;border:3px solid #e9b85c;border-radius:12px;overflow:hidden;background:#101a24;margin:0 0 20px}.case img{height:100%;object-fit:cover;object-position:50% 30%}.case div{padding:14px 14px 12px 0}.case p{margin:0 0 8px;font-size:17px;line-height:1.45}.case h2{font-size:26px}
+.case .tag{margin:0;color:#e9b85c;font-weight:700}.room{border-color:#7cb868}.room .tag{color:#8fce7a}.pick{font-size:20px;margin:0 0 14px}
+.enter{grid-column:1/-1;display:block;padding:15px 18px;background:#e9b85c;color:#1b1206;font-size:21px;font-weight:700;text-align:center;text-decoration:none}
+.room .enter{background:#7cb868}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
 .go a{flex:1 1 200px;box-sizing:border-box;padding:14px 18px;border-radius:6px;background:#e9b85c;color:#1b1206;font-weight:700;text-align:center;text-decoration:none}
 footer{margin-top:44px;font-size:16px;color:#c0b595}footer a{margin-right:16px}
@@ -24,12 +28,28 @@ footer{margin-top:44px;font-size:16px;color:#c0b595}footer a{margin-right:16px}
 <img src="banner.jpg" width="1380" height="480" alt="Plot Twigs. Mysteries to solve. Codes to crack.">
 <main>
 <h1>Mysteries to solve. Codes to crack.</h1>
+<p class="pick">Pick a door.</p>
+<!-- One card for each hunt, newest first, then the game room. The picture and the name must match the videos. When a contest is over, move its card under a heading "Finished cases" and take out the prize.
+     front.js keeps the OPEN lines when the hunt is on the site, and the SOON lines before that -->
+<article class="case hunt"><img src="hunt-door.jpg" width="600" height="800" alt="A wooden door with the number 13"><div>
+<p class="tag">The hunt</p>
+<h2>Apartment 13</h2>
+<p>The last tenant lasted one night. The codes are hidden in our videos.</p>
+<p><strong>Starts on Tuesday 5 January.</strong></p>
+</div>
+<a class="enter" href="#follow">Follow us for the first code</a>
+</article>
+<article class="case room"><img src="game-room-door.jpg" width="600" height="800" alt="A green double door with a big padlock"><div>
+<p class="tag">The game room</p>
+<h2>Puzzles to play</h2>
+<p>The neighbors are setting up a game room in the basement. You will play the puzzles right here on the website.</p>
+<p><strong>Still locked.</strong> Hints to the code are coming soon.</p>
+</div>
+<a class="enter" href="game-room/">See the locked door</a></article>
+<h2 class="part">How a hunt works</h2>
 <p>Every Plot Twigs case is a trail of clues hidden in short videos. Watch closely, break the code and follow the trail to the end. No detective experience needed.</p>
-<p class="soon"><strong>First case opening soon.</strong><br>Follow us to catch the first clue.</p>
-<p class="go"><a href="https://www.youtube.com/@PlotTwigs">YouTube</a><a href="https://www.instagram.com/plottwigs/">Instagram</a></p>
-<!--GAMEROOM-->
-<p>The neighbors are setting up a game room in the basement. The door is still locked. <a href="game-room/">See the door</a></p>
-<!--/GAMEROOM-->
+<h2 class="part" id="follow">Catch the next code</h2>
+<p class="go" style="margin-top:0"><a href="https://www.youtube.com/@PlotTwigs">YouTube</a><a href="https://www.instagram.com/plottwigs/">Instagram</a></p>
 <footer>
 <p>The pictures are made with AI tools.</p>
 <p><a href="mailto:plottwigs@gmail.com">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></p>
