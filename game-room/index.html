@@ -52,12 +52,12 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}details p+p{margin-top:8px}
 <div class="lockbox" id="lockbox"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M50 112V66a50 50 0 0 1 100 0v46" fill="none" stroke="#140d0a" stroke-width="34"/><path d="M50 112V66a50 50 0 0 1 100 0v46" fill="none" stroke="#b9c0c7" stroke-width="22"/></svg><div class="body"><div class="wheels" id="wheels"></div></div></div>
 </div>
 <div id="shut"><button id="try">Try the lock</button></div><p id="say" aria-live="polite"></p>
-<div id="in" class="card" hidden tabindex="-1"><h2>Come on in!</h2><p>The neighbors have five kinds of puzzles down here, from easy to expert.</p><a class="go" id="go" target="_blank" rel="noopener">Play the puzzles</a></div>
+<div id="in" class="card" hidden tabindex="-1"><h2>Come on in!</h2><p>Ten small crimes are waiting down here. Read the clues and work out who did it.</p><a class="go" id="go" target="_blank" rel="noopener">Solve the cases</a></div>
 <section class="card" id="story"><div class="who"><img src="faces/landlord.jpg" alt=""><p>The neighbors are setting up a game room in the basement. Mr. Keyes put a lock on the door, then forgot the code. <span id="help"></span></p></div>
 <ol id="hints"></ol><details id="rules"><summary>How to read the hints</summary><div class="rules lock"><p>The code has <b>three digits</b>, each from 0 to 9. It can start with 0. No digit appears twice. Some digits of the code might not be in any try. Every try was wrong, but the lock gave a hint after each one. Every hint is true, and so is what the neighbor remembers.</p><p><b>Right place:</b> the digit is in the code, in the same position. <b>Wrong place:</b> the digit is in the code, but in a different position. “Exactly” means that the other digits in that try are <b>not</b> in the code.</p><p>Example: the code is <span class="dials "><i>5</i><i>2</i><i>8</i></span> and the try is <span class="dials "><i>5</i><i>8</i><i>1</i></span>. Then 5 is in the right place, 8 is in the wrong place, and 1 is not in the code.</p></div></details></section>
 <p class="foot">This lock isn’t part of the Apartment 13 hunt.<br><a href="https://plottwigs.github.io/">Back to the front page</a></p>
 </main>
-<script src="lock.js"></script><script>const DATA={"all":1,"hints":[]};
+<script src="lock.js"></script><script>const DATA={"all":5,"hints":[],"first":"Wednesday 6 January","last":"Sunday 10 January"};
 const $ = id => document.getElementById(id), code = [0, 0, 0], places = ['First', 'Middle', 'Last']; let busy = false;
 code.forEach((_, i) => {
   const box = document.createElement('div'), out = document.createElement('output'); out.textContent = 0;
@@ -66,17 +66,20 @@ code.forEach((_, i) => {
 });
 function show(n) {
   const all = DATA.all;
-  $('hints').innerHTML = DATA.hints.slice(0, n).map(h => `<li>${h}</li>`).join('') + (n < all ? `<li class="soon"><p>${n ? 'The next hint is' : 'Hints to the code are'} coming soon.</p></li>` : '');
+  $('hints').innerHTML = DATA.hints.slice(0, n).map(h => `<li>${h}</li>`).join('') + (n < all ? `<li class="soon"><p>${n ? `A new hint comes every evening until ${DATA.last}.` : `The first hint comes on ${DATA.first}.`}</p></li>` : '');
   $('help').textContent = !n ? 'He’s trying to remember.' : n < all ? 'This is what he has so far.' : 'Now you have every hint. Can you open the door?';
   $('rules').hidden = !n; if ($('days')) [...$('days').children].forEach((b, i) => b.setAttribute('aria-pressed', i === n));
 }
-function door(open) { $('house').classList.toggle('open', open); $('shut').hidden = $('story').hidden = open; $('in').hidden = !open; $('sub').textContent = open ? 'Now open' : 'Grand opening soon'; $('say').textContent = ''; }
+function door(open) { $('house').classList.toggle('open', open); $('shut').hidden = $('story').hidden = open; $('in').hidden = !open; $('sub').textContent = open ? 'Now open' : DATA.box && !$('days') ? 'Crack the code to get in' : 'Grand opening soon'; $('say').textContent = ''; }
 if ($('days')) DATA.hints.concat(0).forEach((_, n) => { const b = document.createElement('button'); b.textContent = n; b.onclick = () => { door(false); show(n); }; $('days').append(b); });
 $('try').onclick = async () => {
   if (busy) return; busy = true; $('say').textContent = 'Click…';
   const r = DATA.box && await Lock.open(DATA.box, code.join('')); busy = false;
-  if (r) { $('go').href = r.inside; door(true); return; }
+  if (r) { enter(r); try { localStorage.setItem(KEY, code.join('')); } catch (e) {} return; }
   $('say').textContent = DATA.box ? 'It’s still locked.' : 'It’s still locked. Wait for the hints!'; const l = $('lockbox'); l.classList.remove('no'); void l.offsetWidth; l.classList.add('no');
 };
-show(0);
+const KEY = 'game-room-code', enter = r => { $('go').href = r.inside; if (!$('days')) $('go').removeAttribute('target'); door(true); };
+show(DATA.hints.length * !$('days')); door(false);
+// Who has opened the door once finds it open
+(async () => { let c; try { c = localStorage.getItem(KEY); } catch (e) {} const r = c && DATA.box && !$('days') && await Lock.open(DATA.box, c); if (r) enter(r); })();
 </script></body></html>

@@ -4,64 +4,79 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plot Twigs: mysteries to solve, codes to crack</title>
-<meta name="description" content="Short mystery videos with clues to find and codes to crack. The Apartment&nbsp;13 hunt, and a game room with puzzles.">
+<meta name="description" content="Short mystery videos with clues to find and codes to crack. The Apartment&nbsp;13 hunt, and a game room with free puzzles.">
 <meta property="og:title" content="Plot Twigs">
 <meta property="og:description" content="Mysteries to solve. Codes to crack.">
 <meta property="og:image" content="https://plottwigs.github.io/banner.jpg">
 <meta name="theme-color" content="#0b1550">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png">
 <style>
-/* The page is the building, cut open: neighbors in the windows, the hunt's door on the street, the game room below it.
-   Both doors must fit on one phone screen (390 x 664 inside Safari), so keep the texts short */
+/* The page is the building, cut open: neighbors in the windows, the hunt's door on the street, the game room below it, and the party room at the bottom.
+   All three doors must fit on one phone screen (390 x 664 inside Safari), so keep the texts short */
 @font-face{font-family:Anton;src:url(fonts/Anton-Regular.ttf);font-display:swap}
 @font-face{font-family:Comic;src:url(fonts/ComicRelief-Regular.ttf);font-display:swap}
 @font-face{font-family:Comic;font-weight:700;src:url(fonts/ComicRelief-Bold.ttf);font-display:swap}
-:root{--night:#0b1550;--ink:#140d0a;--cream:#fbf1dc;--lamp:#ffc531;--cellar:#d3e8c6;--door:#1f6446;--tall:clamp(186px,31vh,350px);--tall:clamp(186px,31svh,350px)}
+:root{--night:#0b1550;--ink:#140d0a;--cream:#fbf1dc;--lamp:#ffc531;--cellar:#d3e8c6;--door:#1f6446;--party:#f6cfd6;--tall:clamp(160px,27vh,300px);--tall:clamp(160px,27svh,300px)}
 *{box-sizing:border-box}::selection{background:var(--lamp);color:var(--ink)}
 body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--night);color:var(--cream);font:16px/1.36 Comic,'Comic Sans MS',sans-serif}
 main{flex:1;display:flex;flex-direction:column}
 h1{margin:0 0 -8px}h1 img{display:block;margin:0 auto;height:auto;width:min(100%,1100px,80vh)}
-h2{font:400 25px/1.12 Anton,Impact,sans-serif;margin:0 0 5px}p{margin:0 0 7px;text-wrap:pretty}
+h2{font:400 25px/1.12 Anton,Impact,sans-serif;margin:0 0 5px}p{margin:0 0 6px;text-wrap:pretty}
 .hook{color:var(--lamp);font-weight:700;font-size:1.1em;margin-bottom:4px}
 a{color:var(--lamp)}a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
-.floor{flex:1 0 auto;display:grid}.floor>div{width:100%;max-width:860px;margin:0 auto;padding:6px 16px 0;display:flex;gap:16px;align-items:flex-end}
-.text{flex:1;align-self:center;padding:4px 0 8px}.floor img{display:block;height:var(--tall);width:auto}
+.floor{flex:1 0 auto;display:grid}.floor>div{width:100%;max-width:860px;margin:0 auto;padding:4px 16px 0;display:flex;gap:14px;align-items:flex-end}
+.text{flex:1;align-self:center;padding:2px 0 6px}.floor img{display:block;height:var(--tall);width:auto}
 .street{border-bottom:5px solid var(--ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='220' fill='none' stroke='%23182365' stroke-width='3'%3E%3Cpath d='M20 20h44v22H20zM64 20h40v22H64zM190 120h44v22h-44zM150 142h44v22h-44z'/%3E%3C/svg%3E")}
 .cellar{color:#17231b;border-bottom:5px solid var(--ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='48' stroke='%23c4dfb5' stroke-width='3'%3E%3Cpath d='M0 1.500h88M0 25.500h88M22 0v24M66 24v24'/%3E%3C/svg%3E") var(--cellar)}
-.cellar img{height:calc(var(--tall)*.8)}
-.floor:after{content:"";height:11px;align-self:end;background:#b9ab98}.cellar:after{background:#8d8378}.floor{grid-template-rows:1fr auto}
-.go{display:inline-block;padding:11px 14px;border-radius:10px;background:var(--lamp);color:var(--ink);font-weight:700;font-size:17px;line-height:22px;text-align:center;text-decoration:none}
+.cellar img{height:calc(var(--tall)*.76)}
+/* locked: a lower floor, and nothing to tap */
+.party{color:#3a1430;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='%23f2c5ce'%3E%3Cpath d='M11 5l6 6-6 6-6-6zM33 27l6 6-6 6-6-6z'/%3E%3C/svg%3E") var(--party);border-bottom:5px solid var(--ink)}.party img{height:calc(var(--tall)*.5)}.party p{margin:0}.party h2{margin-bottom:0}
+.floor:after{content:"";height:9px;align-self:end;background:#b9ab98}.cellar:after{background:#8d8378}.party:after{background:#8a6a5c}.floor{grid-template-rows:1fr auto}
+.go{display:inline-block;padding:9px 14px;border-radius:10px;background:var(--lamp);color:var(--ink);font-weight:700;font-size:17px;line-height:22px;text-align:center;text-decoration:none}
 .go:hover{background:#ffd668}.go:active{transform:translateY(2px)}.cellar .go{background:var(--door);color:#fff}.cellar .go:hover{background:#174d36}
-.two{display:flex;gap:8px;margin:0}.two .go{flex:1;padding:11px 6px}
+.two{display:flex;gap:8px;margin:0}.two .go{flex:1;padding:9px 6px}
 footer{width:100%;max-width:860px;margin:0 auto;padding:0 16px;font-size:15px;display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:center}footer nav,details[open]{grid-column:1/-1}footer>p{margin:0;text-align:right;font-size:14px}details[open]~p{grid-column:1/-1;text-align:left}
 summary{cursor:pointer;font-weight:700;padding:8px 0 4px}footer nav{display:flex;flex-wrap:wrap;gap:0 18px}footer nav a{padding:8px 0 10px}
-@media (max-width:359px){body{font-size:15px}h2{font-size:21px}.floor>div{gap:10px}.go{font-size:15px;padding:11px}.two .go{padding:11px 2px}footer nav{gap:0 12px}}
+@media (max-width:359px){body{font-size:15px}h2{font-size:21px}.floor>div{gap:10px}.go{font-size:15px}.two .go{padding:9px 2px}footer nav{gap:0 12px}}
 @media (min-width:700px) and (min-height:640px){body{font-size:20px}h2{font-size:clamp(34px,5.4vh,50px);margin-bottom:10px}.floor>div{gap:56px}p{margin-bottom:12px}.go{font-size:20px;padding:13px 24px}.two{max-width:360px}footer{font-size:17px}}
 </style>
 </head>
 <body>
 <h1><img src="banner.jpg" width="1380" height="480" alt="Plot Twigs. Mysteries to solve. Codes to crack."></h1>
 <main>
-<!-- One floor for each hunt, newest first, then the game room. The door and the name must match the videos. When a contest is over, say so and take out the prize.
-     front.js keeps the OPEN lines when the hunt is on the site, and the SOON lines before that -->
+<!-- One floor for each hunt, newest first, then the game room and the party room. The party room has no link until the author opens it. The door and the name must match the videos. When the contest is over, the script at the end shows the CLOSED lines by itself and takes out the prize. Change CLOSES for the next hunt.
+     front.js keeps the OPEN lines when the hunt is on the site, and the SOON lines before that. With "cloudflare" it makes the copy whose hunt is still on plottwigs.github.io. The game room is on Cloudflare (play/cases) -->
 <section class="floor street"><div>
 <div class="picture"><img src="hunt-door.webp" width="560" height="1132" alt=""></div>
 <div class="text">
 <h2>The hunt: Apartment&nbsp;13</h2>
+<div data-when="open">
 <p class="hook">Invent our next neighbor!</p>
-<p>The best one wins: we draw them, they star in a later hunt, and you keep the picture.</p>
-<p>Crack 3 codes. It’s free!</p>
+<p>Crack 3 codes to send yours, it’s free. The best one wins: we draw them for a later hunt, and you keep the picture.</p>
+</div>
+<div data-when="closed" hidden>
+<p class="hook">The list is closed.</p>
+<p>Thank you to everybody who sent a neighbor! The winner will star in a later hunt.</p>
+<p>The 3 codes still work, for fun.</p>
+</div>
 <p><strong>Starts Tuesday 5 January on:</strong></p>
 <p class="two"><a class="go" href="https://www.youtube.com/@PlotTwigs">YouTube</a><a class="go" href="https://www.instagram.com/plottwigs/">Instagram</a></p>
 </div></div></section>
 <section class="floor cellar"><div>
 <div class="text">
 <h2>The game room</h2>
-<p>Puzzles to play in the neighbors’ basement.</p>
-<p><strong>Still locked.</strong> Hints are coming soon.</p>
-<a class="go" href="game-room/">See the door</a>
+<p>Solve small crimes among neighbors.</p>
+<p><strong>Free, no account.</strong></p>
+<a class="go" href="https://game-room.plottwigs.workers.dev/">Play</a>
 </div>
-<a class="picture" href="game-room/" tabindex="-1" aria-hidden="true"><img src="game-room-door.webp" width="776" height="820" alt=""></a>
+<a class="picture" href="https://game-room.plottwigs.workers.dev/" tabindex="-1" aria-hidden="true"><img src="game-room-open.webp" width="776" height="820" alt=""></a>
+</div></section>
+<section class="floor party"><div>
+<img src="party-door.svg" width="300" height="240" alt="">
+<div class="text">
+<h2>The party room</h2>
+<p>Mystery games for your own party. <strong>Locked: we’re still building.</strong></p>
+</div>
 </div></section>
 </main>
 <footer>
@@ -69,5 +84,11 @@ summary{cursor:pointer;font-weight:700;padding:8px 0 4px}footer nav{display:flex
 <p>Pictures made with AI tools</p>
 <nav aria-label="More"><a href="https://www.youtube.com/@PlotTwigs">YouTube</a><a href="https://www.instagram.com/plottwigs/">Instagram</a><a href="mailto:plottwigs@gmail.com">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
 </footer>
+<script>
+// The winner is chosen on 5 February, and neighbors posted after 29 January count until then. The page changes by the clock, so nobody has to put it online that night
+const CLOSES='2027-02-05T00:00:00Z';
+const check=()=>{const over=Date.now()>=Date.parse(CLOSES);for(const e of document.querySelectorAll('[data-when]'))e.hidden=(e.dataset.when==='closed')!==over};
+check();setInterval(check,3e4);
+</script>
 </body>
 </html>
